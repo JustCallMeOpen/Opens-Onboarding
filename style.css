@@ -1,0 +1,39 @@
+/* Dark, with red outlines, like the VPN app that is being designed. */
+:root { --back: #0e0f12; --panel: #15171c; --text: #eceef2; --muted: #a3a9b5; --red: #ff4d5a; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; } /* "hidden" must win from the rules below */
+body {
+  margin: 0; min-height: 100vh; padding: 24px 16px;
+  display: grid; place-items: center;
+  background: var(--back); color: var(--text);
+  font: 16px/1.55 system-ui, sans-serif;
+}
+main {
+  width: 100%; max-width: 460px; padding: 32px;
+  background: var(--panel); border: 1px solid var(--red); border-radius: 14px;
+}
+img { display: block; margin: -8px 0 0 -8px; } /* the logo's faint outer dots line up with the text */
+h1 { margin: 16px 0 4px; font-size: 26px; line-height: 1.2; }
+h2 { margin: 32px 0 8px; font-size: 16px; }
+p { margin: 0 0 20px; }
+ol { margin: 0 0 24px; padding-left: 20px; }
+li { margin-bottom: 10px; color: var(--muted); }
+li strong { color: var(--text); }
+a { color: var(--red); }
+.small { margin: 12px 0 0; color: var(--muted); font-size: 14px; }
+label { display: block; margin-bottom: 6px; }
+input {
+  width: 100%; padding: 11px 12px; margin-bottom: 12px;
+  background: var(--back); color: var(--text);
+  border: 1px solid #565c69; border-radius: 8px; font: inherit;
+}
+#error { color: #ffb4a8; }
+#error:empty { display: none; }
+button {
+  display: block; width: 100%; padding: 12px;
+  background: transparent; color: var(--text);
+  border: 1.5px solid var(--red); border-radius: 8px; font: 600 16px system-ui, sans-serif; cursor: pointer;
+}
+button:hover { background: #ff4d5a26; }
+button:disabled { opacity: .6; cursor: default; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }

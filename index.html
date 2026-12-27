@@ -1,0 +1,52 @@
+<!doctype html>
+<!--
+  The page where an invited person signs up, with only their email address.
+  welcome.js sends it to the VPN's control server. Its address is in config.js.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <!-- Keep this page out of search engines, and don't tell other sites where a click came from. -->
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <!-- Run and load only the files that belong to this page, and talk only over HTTPS. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https:; base-uri 'none'; form-action 'none'">
+  <title>Welcome to Open's VPN</title>
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="welcome.js"></script>
+</head>
+<body>
+  <main>
+    <img src="logo.png" alt="" width="88" height="88">
+    <h1 id="title">Welcome to Open's VPN</h1>
+    <p id="text" role="status">This VPN is by invitation only.</p>
+
+    <form id="sign-up" hidden>
+      <!-- Only shown when the link had no code in it, so the person can paste the code. -->
+      <div id="code-row">
+        <label for="code">Invitation code</label>
+        <input id="code" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="100" required>
+      </div>
+      <label for="email">Your email address</label>
+      <input id="email" type="email" autocomplete="email" maxlength="254" required>
+      <p id="error" role="alert"></p>
+      <button id="send">Join</button>
+    </form>
+    <noscript><p>Please turn on JavaScript to use this page.</p></noscript>
+
+    <section id="steps">
+      <h2>What happens next</h2>
+      <ol>
+        <li><strong>Make your account.</strong> Your email address is all we need.</li>
+        <li><strong>Install WireGuard.</strong> Get the free app from
+          <a href="https://www.wireguard.com/install/" rel="noopener noreferrer" target="_blank">wireguard.com</a>.</li>
+        <li><strong>Connect.</strong> Open sets up your devices and sends you a code for each one.</li>
+      </ol>
+    </section>
+    <p class="small">This page never asks for a password.</p>
+  </main>
+</body>
+</html>
