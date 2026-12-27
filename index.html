@@ -54,7 +54,16 @@
         <li><strong>Download VPN.</strong> <span id="download-text"></span>
           <!-- welcome.js points this at the app for this device, once config.js has its address. -->
           <a id="download" class="button" hidden>Download VPN</a>
-          <span id="windows-tip" hidden>If Windows shows a blue warning, choose <b>More info</b>, then <b>Run anyway</b>. It appears because the app is new and not signed.</span></li>
+          <!-- Only shown on Windows, because Smart App Control only exists there. -->
+          <span id="windows-tip" hidden>
+            <span class="note">
+              <b>The installation fails if Smart App Control is on.</b>
+              It is a part of Windows 11 that stops apps without a paid signature, and Open's VPN doesn't have one yet.
+              To check, open <b>Windows Security</b>, then <b>App &amp; browser control</b>, then <b>Smart App Control</b>.
+              If it is <b>On</b>, leave it on and ask Open for another way to connect.
+            </span>
+            If Windows shows a blue warning instead, choose <b>More info</b>, then <b>Run anyway</b>. It appears because the app is new and not signed.
+          </span></li>
         <li><strong>Sign in.</strong> In the app, choose <b>Use a code</b>, paste your password code and choose a password.</li>
       </ol>
     </section>
