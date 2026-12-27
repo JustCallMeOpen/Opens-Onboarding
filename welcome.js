@@ -2,7 +2,7 @@
 //
 // The link ends in #invite=CODE. Browsers never send the part after "#" to a website,
 // so GitHub never sees the code. It goes straight to the control server.
-import { SERVER } from "./config.js";
+import { SERVER, WINDOWS_APP, ANDROID_APP } from "./config.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -15,6 +15,20 @@ function serverAddress() {
   } catch {
     return ""; // empty, or not an address
   }
+}
+
+// showDownload offers the app that fits the device this page is open on. The browser
+// says what it runs on in its "user agent", a line of text about itself.
+function showDownload() {
+  const device = navigator.userAgent;
+  const [name, app] = /Android/i.test(device) ? ["Android", ANDROID_APP]
+    : /Windows/i.test(device) ? ["Windows", WINDOWS_APP]
+    : ["", ""]; // such as an iPhone or a Mac, which we have no app for
+  const ready = app.startsWith("https://"); // never offer a download without HTTPS
+  $("download").hidden = !ready;
+  if (ready) $("download").href = app;
+  if (name === "") $("download-text").textContent = "The app is for Windows and Android. Open this page on one of those.";
+  else $("download-text").textContent = ready ? `Get the app for ${name}.` : `The ${name} app is coming soon.`;
 }
 
 function show() {
@@ -70,3 +84,4 @@ $("sign-up").addEventListener("submit", async (event) => {
 
 addEventListener("hashchange", show);
 show();
+showDownload();

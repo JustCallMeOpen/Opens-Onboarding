@@ -9,6 +9,13 @@ address. The owner does the rest, such as limits and devices.
 - `config.js` holds the address of the control server. Until it is filled in, the page says that sign-up is not open yet.
 - The control server must know this page too. Set `VPN_ONBOARDING_URL` there to `https://justcallmeopen.github.io/Opens-Onboarding`.
 
+## To do
+
+- [ ] When the Windows app is built, put the address of its `.exe` in `WINDOWS_APP` in `config.js`.
+- [ ] When the Android app is built, put the address of its `.apk` in `ANDROID_APP` in `config.js`.
+
+The **Download VPN** step picks the right one for the visitor's device. Until an address is filled in, it says that the app is coming soon.
+
 ## Put it online
 
 In the repository's **Settings > Pages**, choose **Deploy from a branch**, then `main` and `/ (root)`.
