@@ -19,6 +19,7 @@ p { margin: 0 0 20px; }
 ol { margin: 0 0 24px; padding-left: 20px; }
 li { margin-bottom: 10px; color: var(--muted); }
 li .button { margin-top: 8px; }
+.other { color: var(--muted); }
 li strong { color: var(--text); }
 a { color: var(--red); }
 .small { margin: 12px 0 0; color: var(--muted); font-size: 14px; }
