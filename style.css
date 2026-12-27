@@ -49,13 +49,16 @@ summary {
   color: var(--text); cursor: pointer; list-style: none;
 }
 summary::-webkit-details-marker { display: none; } /* hides Safari's own little arrow */
+/* The + is two thin bars, drawn as backgrounds. A typed "+" sits a little too low,
+   and how much differs per font. Bars are always exactly in the middle. */
 summary::before {
-  content: "+"; flex: none; width: 22px; height: 22px;
-  display: grid; place-items: center;
-  border: 1.5px solid var(--red); border-radius: 50%; color: var(--red);
-  font: 600 16px/1 system-ui, sans-serif;
+  --bar: linear-gradient(var(--red), var(--red));
+  content: ""; flex: none; box-sizing: border-box; width: 22px; height: 22px;
+  border: 1.5px solid var(--red); border-radius: 50%;
+  background: var(--bar) center / 10px 2px, var(--bar) center / 2px 10px;
+  background-repeat: no-repeat; background-origin: border-box;
 }
-summary:hover::before { background: #ff4d5a26; }
-details[open] > summary::before { content: "\2212"; } /* a minus sign while it is open */
+summary:hover::before { background-color: #ff4d5a26; }
+details[open] > summary::before { background-size: 10px 2px, 0 0; } /* only the flat bar: a minus */
 details p { margin: 8px 0 0 32px; }
 b { color: var(--text); font-weight: 600; }
