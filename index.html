@@ -54,9 +54,22 @@
         <li><strong>Download VPN.</strong> <span id="download-text"></span>
           <!-- welcome.js points this at the app for this device, once config.js has its address. -->
           <a id="download" class="button" hidden>Download VPN</a>
-          <span id="windows-tip" hidden>If Windows shows a blue warning, choose <b>More info</b>, then <b>Run anyway</b>. It appears because the app is new and not signed.</span></li>
+          <!-- "details" opens and closes by itself, without any JavaScript. The round + is
+               made in style.css. This one is only shown on Windows, because Smart App
+               Control only exists there. -->
+          <details id="windows-tip" hidden>
+            <summary>Windows blocks the installer?</summary>
+            <p><b>The installation fails if Smart App Control is on.</b> It is a part of Windows 11 that stops apps without a paid signature, and Open's VPN doesn't have one yet.</p>
+            <p>To check, open <b>Windows Security</b>, then <b>App &amp; browser control</b>, then <b>Smart App Control</b>. If it is <b>On</b>, leave it on and use the VPN without our app, as described below.</p>
+            <p>If Windows shows a blue warning instead, choose <b>More info</b>, then <b>Run anyway</b>. It appears because the app is new and not signed.</p>
+          </details></li>
         <li><strong>Sign in.</strong> In the app, choose <b>Use a code</b>, paste your password code and choose a password.</li>
       </ol>
+      <!-- For every device: Open makes these files in the admin dashboard. -->
+      <details>
+        <summary>Use the VPN without our app</summary>
+        <p>You can also use the official <b>WireGuard</b> or <b>OpenVPN</b> app. Ask Open for a WireGuard file (<b>.conf</b>) or an OpenVPN profile (<b>.ovpn</b>), and import it in that app. Keep the file private, because it works like a key.</p>
+      </details>
     </section>
     <p class="small">This page never asks for a password.</p>
   </main>
