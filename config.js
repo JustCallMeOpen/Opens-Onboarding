@@ -8,8 +8,9 @@
 // This repository is public: never put a password, key or invitation code in it.
 export const SERVER = "https://172.237.151.134:8443";
 
-// TODO: fill these in when the apps are built. Each one is the full https:// address
-// of the file, for example of a file in this repository's GitHub releases.
+// Where people download the apps. Each one is the full https:// address
+// of the file. "latest" always gives the newest release of this repository, so a new
+// version needs no change here.
 // While one is empty, the page tells people on that kind of device "coming soon".
-export const WINDOWS_APP = ""; // the .exe for Windows
-export const ANDROID_APP = ""; // the .apk for Android
+export const WINDOWS_APP = "https://github.com/JustCallMeOpen/Opens-Onboarding/releases/latest/download/OpensVPN-Setup.exe";
+export const ANDROID_APP = ""; // TODO: the .apk, when the Android app is built

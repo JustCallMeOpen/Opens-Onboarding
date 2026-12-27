@@ -38,3 +38,9 @@ button, .button {
 button:hover, .button:hover { background: #ff4d5a26; }
 button:disabled { opacity: .6; cursor: default; }
 :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+#title:focus { outline: none; } /* only focused by welcome.js, for screen readers */
+.copy { display: flex; gap: 8px; }
+.copy input { flex: 1; min-width: 0; margin: 0; font-family: ui-monospace, monospace; font-size: 14px; }
+.copy button { width: auto; min-width: 96px; }
+#windows-tip { display: block; margin-top: 8px; font-size: 14px; }
+b { color: var(--text); font-weight: 600; }
