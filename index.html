@@ -21,14 +21,14 @@
 <body>
   <main>
     <img src="logo.png" alt="" width="88" height="88">
-    <h1 id="title">Welcome to Open's VPN</h1>
+    <h1 id="title" tabindex="-1">Welcome to Open's VPN</h1>
     <p id="text" role="status">This VPN is by invitation only.</p>
 
     <form id="sign-up" hidden>
       <!-- Only shown when the link had no code in it, so the person can paste the code. -->
       <div id="code-row">
         <label for="code">Invitation code</label>
-        <input id="code" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="100" required>
+        <input id="code" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="500" required>
       </div>
       <label for="email">Your email address</label>
       <input id="email" type="email" autocomplete="email" maxlength="254" required>
@@ -37,14 +37,25 @@
     </form>
     <noscript><p>Please turn on JavaScript to use this page.</p></noscript>
 
+    <!-- Shown after joining: the one-time code for choosing a password in the app. -->
+    <section id="joined" hidden>
+      <label for="password-code">Your password code</label>
+      <div class="copy">
+        <input id="password-code" readonly>
+        <button id="copy" type="button">Copy</button>
+      </div>
+      <p id="code-until" class="small"></p>
+    </section>
+
     <section id="steps">
-      <h2>What happens next</h2>
+      <h2 id="steps-title">What happens next</h2>
       <ol>
-        <li><strong>Make your account.</strong> Your email address is all we need.</li>
+        <li id="step-join"><strong>Join.</strong> Your email address is all we need. You then get a password code.</li>
         <li><strong>Download VPN.</strong> <span id="download-text"></span>
           <!-- welcome.js points this at the app for this device, once config.js has its address. -->
-          <a id="download" class="button" hidden>Download VPN</a></li>
-        <li><strong>Connect.</strong> Open tells you when your access is ready.</li>
+          <a id="download" class="button" hidden>Download VPN</a>
+          <span id="windows-tip" hidden>If Windows shows a blue warning, choose <b>More info</b>, then <b>Run anyway</b>. It appears because the app is new and not signed.</span></li>
+        <li><strong>Sign in.</strong> In the app, choose <b>Use a code</b>, paste your password code and choose a password.</li>
       </ol>
     </section>
     <p class="small">This page never asks for a password.</p>
