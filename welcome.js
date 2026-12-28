@@ -1,5 +1,5 @@
 // Makes an account from an invitation. The person only fills in their email address.
-// The control server checks the invitation, and answers with a password code. With
+// The control server checks the invitation, and answers with a secret code. With
 // that code they choose their password in the app, so this page never sees a password.
 //
 // The link ends in #invite=CODE. Browsers never send the part after "#" to a website,
@@ -46,7 +46,7 @@ function invitationIn(text) {
 const linkCode = () => invitationIn(new URLSearchParams(location.hash.slice(1)).get("invite") ?? "");
 
 // ----- Remember the answer in this tab ---------------------------------------
-// After a reload the same password code is still there. The browser forgets it when
+// After a reload the same secret code is still there. The browser forgets it when
 // the tab closes. Opening the link again also works: the control server gives the
 // same code, for as long as no password is chosen.
 
@@ -87,7 +87,7 @@ function show(joined = remembered()) {
 function showJoined({ email, code, until }) {
   $("text").textContent = `Your account is ${email}. ` + (code
     ? "Use this code once in the app to choose your password."
-    : "Ask Open for a password code to sign in to the app.");
+    : "Ask Open for a secret code to sign in to the app.");
   $("password-code").value = code ?? "";
   $("copy").textContent = "Copy";
   const day = new Date(until).toLocaleString([], { weekday: "long", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" });
@@ -135,7 +135,7 @@ async function join(body) {
 // explain turns an error of the control server into advice.
 function explain({ status, data }) {
   if (status === 410) return "This invitation does not work. If you joined with it before, fill in the same email address as then. Otherwise it is used already, too old, or meant for another address. Ask Open for a new one.";
-  if (data.code === "email_in_use") return "This email address already has an account. Sign in to the app with your password. No password, or forgot it? Ask Open for a password code.";
+  if (data.code === "email_in_use") return "This email address already has an account. Sign in to the app with your password. No password, or forgot it? Ask Open for a secret code.";
   if (status === 429) return "Too many attempts. Please wait 15 minutes.";
   if (status === 400) return "Please check your email address and the invitation code.";
   return "Something went wrong. Please try again in a few minutes.";
