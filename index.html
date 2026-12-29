@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  The page where an invited person signs up, with only their email address.
+  The page where an invited person signs up, with only a username or email address.
   welcome.js sends it to the VPN's control server. Its address is in config.js.
 -->
 <html lang="en">
@@ -15,10 +15,10 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https:; base-uri 'none'; form-action 'none'">
   <title>Welcome to Open's VPN</title>
   <link rel="icon" href="icon.png">
-  <link rel="stylesheet" href="style.css?v=2">
-  <!-- "?v=2" makes browsers fetch the new file instead of an old saved copy. Raise the
+  <link rel="stylesheet" href="style.css?v=3">
+  <!-- "?v=3" makes browsers fetch the new file instead of an old saved copy. Raise the
        number here, and at "import" in welcome.js, when those files change together. -->
-  <script type="module" src="welcome.js?v=2"></script>
+  <script type="module" src="welcome.js?v=3"></script>
 </head>
 <body>
   <main>
@@ -32,8 +32,9 @@
         <label for="code">Invitation code</label>
         <input id="code" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="500" required>
       </div>
-      <label for="email">Your email address</label>
-      <input id="email" type="email" autocomplete="email" maxlength="254" required>
+      <label for="email">Username or email</label>
+      <input id="email" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="254" required>
+      <p class="small hint">A username can be 3 to 32 letters, numbers, dots, dashes or underscores.</p>
       <p id="error" role="alert"></p>
       <button id="send">Join</button>
     </form>
@@ -52,7 +53,7 @@
     <section id="steps">
       <h2 id="steps-title">What happens next</h2>
       <ol>
-        <li id="step-join"><strong>Join.</strong> Your email address is all we need. You then get a secret code.</li>
+        <li id="step-join"><strong>Join.</strong> A username or email address is all we need. You then get a secret code.</li>
         <li><strong>Download VPN.</strong> Open this page on the device where you want the VPN, and choose its app.
           <!-- welcome.js gives the first two buttons their address. A button without an
                address cannot be clicked, and says "coming soon". -->
