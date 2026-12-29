@@ -1,13 +1,13 @@
 # Opens-Onboarding
 
-The page where people who are invited to Open's VPN sign up. It asks only for an email
-address. Once the control server has checked the invitation, the page shows a secret
+The page where people who are invited to Open's VPN sign up. It asks only for a username
+or an email address. Once the control server has checked the invitation, the page shows a secret
 code. With it, the person chooses a password in the VPN app.
 
 - Links look like `https://justcallmeopen.github.io/Opens-Onboarding/#invite=CODE`. The part after `#` is never sent to GitHub.
-- The page sends the code and the email address straight to the VPN's control server, over HTTPS.
+- The page sends the code and the username or email address straight to the VPN's control server, over HTTPS.
 - The secret code comes straight from the control server. The page keeps it only in the open tab, so a reload does not lose it.
-- Opening the link again is safe. For 7 days, the same email address gets the same code, until a password is chosen.
+- Opening the link again is safe. For 7 days, the same username or email address gets the same code, until a password is chosen.
 - It never asks for a password, because [GitHub says](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) that Pages sites shouldn't be used for sending passwords.
 - `config.js` holds the address of the control server. Until it is filled in, the page says that sign-up is not open yet.
 - The control server must know this page too. Set `VPN_ONBOARDING_URL` there to `https://justcallmeopen.github.io/Opens-Onboarding`.

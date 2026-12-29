@@ -1,4 +1,5 @@
-// Makes an account from an invitation. The person only fills in their email address.
+// Makes an account from an invitation. The person only fills in a username or their
+// email address.
 // The control server checks the invitation, and answers with a secret code. With
 // that code they choose their password in the app, so this page never sees a password.
 //
@@ -116,7 +117,7 @@ function show(joined = remembered()) {
   $("code").value = code;
   $("code-row").hidden = code !== ""; // nobody needs to look at it
   if (!open) $("text").textContent = "Sign-up is not open yet. Keep your link and try again later.";
-  else if (code) $("text").textContent = "You're invited. Fill in your email address to join.";
+  else if (code) $("text").textContent = "You're invited. Choose a username, or fill in your email address.";
   else $("text").textContent = "This VPN is by invitation only. Paste the code or link that Open sent you.";
 }
 
@@ -127,7 +128,7 @@ function showJoined({ email, code, until }) {
   $("password-code").value = code ?? "";
   $("copy").textContent = "Copy";
   const day = new Date(until).toLocaleString([], { weekday: "long", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" });
-  $("code-until").textContent = `It works until ${day}. Need it again, or on another computer? Open your invitation link there and fill in the same email address.`;
+  $("code-until").textContent = `It works until ${day}. Need it again, or on another computer? Open your invitation link there and fill in the same username or email address.`;
 }
 
 $("copy").addEventListener("click", async () => {
@@ -168,12 +169,16 @@ async function join(body) {
   }
 }
 
+const nameRules = "A username has 3 to 32 letters, numbers, dots, dashes or underscores, and starts with a letter or number. You can also fill in your full email address.";
+
 // explain turns an error of the control server into advice.
 function explain({ status, data }) {
-  if (status === 410) return "This invitation does not work. If you joined with it before, fill in the same email address as then. Otherwise it is used already, too old, or meant for another address. Ask Open for a new one.";
-  if (data.code === "email_in_use") return "This email address already has an account. Sign in to the app with your password. No password, or forgot it? Ask Open for a secret code.";
+  if (status === 410) return "This invitation does not work. If you joined with it before, fill in the same username or email address as then. Otherwise it is used already, too old, or meant for someone else. Ask Open for a new one.";
+  if (data.code === "email_in_use") return "This username or email address is already taken. If the account is yours, sign in to the app with your password, or ask Open for a secret code. Otherwise choose another username.";
   if (status === 429) return "Too many attempts. Please wait 15 minutes.";
-  if (status === 400) return "Please check your email address and the invitation code.";
+  // The control server also checks the name, and gives this answer if it breaks the rules.
+  if (data.code === "invalid_account_name") return nameRules;
+  if (status === 400) return "Please check your username or email address, and the invitation code.";
   return "Something went wrong. Please try again in a few minutes.";
 }
 

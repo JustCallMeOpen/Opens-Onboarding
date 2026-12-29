@@ -24,6 +24,7 @@ li { margin-bottom: 10px; color: var(--muted); }
 li strong { color: var(--text); }
 a { color: var(--red); }
 .small { margin: 12px 0 0; color: var(--muted); font-size: 14px; }
+.hint { margin: 6px 0 16px; } /* the line under a field */
 label { display: block; margin-bottom: 6px; }
 input {
   width: 100%; padding: 11px 12px; margin-bottom: 12px;
