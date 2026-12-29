@@ -18,7 +18,9 @@ h2 { margin: 32px 0 8px; font-size: 16px; }
 p { margin: 0 0 20px; }
 ol { margin: 0 0 24px; padding-left: 20px; }
 li { margin-bottom: 10px; color: var(--muted); }
-li .button { margin-top: 8px; }
+/* The download buttons, below each other. One without an address is grey and does nothing. */
+.downloads { display: grid; gap: 8px; margin-top: 8px; }
+.downloads .button:not([href]) { border-color: #565c69; color: var(--muted); background: transparent; cursor: default; }
 li strong { color: var(--text); }
 a { color: var(--red); }
 .small { margin: 12px 0 0; color: var(--muted); font-size: 14px; }

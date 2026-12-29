@@ -12,18 +12,20 @@ code. With it, the person chooses a password in the VPN app.
 - `config.js` holds the address of the control server. Until it is filled in, the page says that sign-up is not open yet.
 - The control server must know this page too. Set `VPN_ONBOARDING_URL` there to `https://justcallmeopen.github.io/Opens-Onboarding`.
 
-## To do
+## Downloads
 
-- [ ] When the Android app is built, put the address of its `.apk` in `ANDROID_APP` in `config.js`.
+The page has a button for Windows, one for Android, and "iOS: coming soon". For each app it asks GitHub for the newest release here that has the right file. So each app has its own releases, and releasing one never changes the other. Releases marked as **pre-release** are skipped. Until a release has the Android file, that button says "coming soon".
 
-The **Download VPN** step picks the right one for the visitor's device. Until an address is filled in, it says that the app is coming soon.
+| | Windows | Android |
+|---|---|---|
+| Exact file name | `OpensVPN-Setup.exe` | `OpensVPN.apk` |
+| Tag, for example | `1.3.1` | `android-1.0.0` |
+| Set as a pre-release | No | No |
+| Set as the latest release | **Yes** | **No** |
 
-## Release a new Windows app
+"Latest" stays with Windows, because the page falls back to that release when GitHub does not answer.
 
-1. Build the installer in the `vpn-backend` repository with `app/build.sh`.
-2. Make a new release here, with the version as its tag, such as `v1.2.0`. Attach the file under the name `OpensVPN-Setup.exe`.
-
-The download button always points at the newest release, so nothing else changes.
+Build the files in the `vpn-backend` repository. Never attach a trial `.apk` under the name `OpensVPN.apk`: it has another app id and signing key, so the real app could not update it.
 
 ## Put it online
 

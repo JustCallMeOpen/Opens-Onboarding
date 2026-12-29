@@ -15,8 +15,10 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https:; base-uri 'none'; form-action 'none'">
   <title>Welcome to Open's VPN</title>
   <link rel="icon" href="icon.png">
-  <link rel="stylesheet" href="style.css">
-  <script type="module" src="welcome.js"></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <!-- "?v=2" makes browsers fetch the new file instead of an old saved copy. Raise the
+       number here, and at "import" in welcome.js, when those files change together. -->
+  <script type="module" src="welcome.js?v=2"></script>
 </head>
 <body>
   <main>
@@ -51,17 +53,28 @@
       <h2 id="steps-title">What happens next</h2>
       <ol>
         <li id="step-join"><strong>Join.</strong> Your email address is all we need. You then get a secret code.</li>
-        <li><strong>Download VPN.</strong> <span id="download-text"></span>
-          <!-- welcome.js points this at the app for this device, once config.js has its address. -->
-          <a id="download" class="button" hidden>Download VPN</a>
+        <li><strong>Download VPN.</strong> Open this page on the device where you want the VPN, and choose its app.
+          <!-- welcome.js gives the first two buttons their address. A button without an
+               address cannot be clicked, and says "coming soon". -->
+          <div class="downloads">
+            <a id="windows" class="button">Windows (.exe)</a>
+            <a id="android" class="button">Android: coming soon</a>
+            <a class="button">iOS: coming soon</a>
+          </div>
           <!-- "details" opens and closes by itself, without any JavaScript. The round + is
-               made in style.css. This one is only shown on Windows, because Smart App
-               Control only exists there. -->
+               made in style.css. This one is hidden on phones, because Smart App
+               Control only exists on Windows. -->
           <details id="windows-tip" hidden>
             <summary>Windows blocks the installer?</summary>
             <p><b>The installation fails if Smart App Control is on.</b> It is a part of Windows 11 that stops apps without a paid signature, and Open's VPN doesn't have one yet.</p>
             <p>To check, open <b>Windows Security</b>, then <b>App &amp; browser control</b>, then <b>Smart App Control</b>. If it is <b>On</b>, leave it on and use the VPN without our app, as described below.</p>
             <p>If Windows shows a blue warning instead, choose <b>More info</b>, then <b>Run anyway</b>. It appears because the app is new and not signed.</p>
+          </details>
+          <!-- Only shown on Android phones, once there is an app to install. -->
+          <details id="android-tip" hidden>
+            <summary>How to install it on Android</summary>
+            <p>Open <b>OpensVPN.apk</b> when it is downloaded. Android then asks if your browser may install apps. Choose <b>Settings</b>, allow it for your browser, go back and choose <b>Install</b>.</p>
+            <p>This is needed because the app is not in the Play Store. You can turn it off again afterwards.</p>
           </details></li>
         <li><strong>Sign in.</strong> In the app, paste your secret code and choose a password. If the app shows its sign-in screen, choose <b>Use a code</b> first.</li>
       </ol>
