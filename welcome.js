@@ -4,7 +4,7 @@
 //
 // The link ends in #invite=CODE. Browsers never send the part after "#" to a website,
 // so GitHub never sees the code. It goes straight to the control server.
-import { SERVER, WINDOWS_APP, ANDROID_APP } from "./config.js";
+import { SERVER, REPOSITORY, WINDOWS_FILE, ANDROID_FILE } from "./config.js?v=2";
 
 const $ = (id) => document.getElementById(id);
 
@@ -19,19 +19,55 @@ function serverAddress() {
   }
 }
 
-// showDownload offers the app that fits the device this page is open on. The browser
-// says what it runs on in its "user agent", a line of text about itself.
-function showDownload() {
+// ----- Downloads -------------------------------------------------------------
+
+const releasesPage = `https://github.com/${REPOSITORY}/releases`;
+
+// newestFile finds the newest public release that has a file with this name, and returns
+// the address of that file. It returns "" if no release has it. Each app is looked up
+// by itself, so a release with only one of the apps never breaks the other button.
+function newestFile(releases, name) {
+  const found = releases
+    .filter((release) => !release.draft && !release.prerelease) // skip the test versions
+    .filter((release) => release.assets.some((file) => file.name === name))
+    .sort((a, b) => new Date(b.published_at) - new Date(a.published_at))[0]; // newest first
+  return found ? `${releasesPage}/download/${encodeURIComponent(found.tag_name)}/${name}` : "";
+}
+
+// setButton makes a download button work. Without an address it says "coming soon".
+// A link without "href" cannot be clicked.
+function setButton(id, label, address) {
+  const button = $(id);
+  if (address) button.href = address;
+  else button.removeAttribute("href");
+  button.textContent = address ? label : `${label.split(" (")[0]}: coming soon`;
+}
+
+// showDownloads fills in the buttons, and shows the help for the device this page is
+// open on. The browser says what it runs on in its "user agent", a line about itself.
+async function showDownloads() {
   const device = navigator.userAgent;
-  const [name, app] = /Android/i.test(device) ? ["Android", ANDROID_APP]
-    : /Windows/i.test(device) ? ["Windows", WINDOWS_APP]
-    : ["", ""]; // such as an iPhone or a Mac, which we have no app for
-  const ready = app.startsWith("https://"); // never offer a download without HTTPS
-  $("download").hidden = !ready;
-  $("windows-tip").hidden = !ready || name !== "Windows";
-  if (ready) $("download").href = app;
-  if (name === "") $("download-text").textContent = "The app is for Windows and Android. Open this page on one of those.";
-  else $("download-text").textContent = ready ? `Get the app for ${name}.` : `The ${name} app is coming soon.`;
+  const android = /Android/i.test(device), iphone = /iPhone|iPad/i.test(device);
+  $("windows-tip").hidden = android || iphone;
+
+  // This address works without asking GitHub anything, so the Windows button always works.
+  setButton("windows", "Windows (.exe)", `${releasesPage}/latest/download/${WINDOWS_FILE}`);
+  try {
+    // Ask GitHub for the list of releases. It is public, so this needs no password.
+    const answer = await fetch(`https://api.github.com/repos/${REPOSITORY}/releases?per_page=100`,
+      { signal: AbortSignal.timeout(10000) });
+    if (!answer.ok) throw new Error("GitHub gave no list");
+    const releases = await answer.json();
+    const exe = newestFile(releases, WINDOWS_FILE), apk = newestFile(releases, ANDROID_FILE);
+    if (exe) setButton("windows", "Windows (.exe)", exe);
+    setButton("android", "Android (.apk)", apk);
+    $("android-tip").hidden = !apk || !android;
+  } catch {
+    // GitHub allows only so many questions an hour per internet address, and everyone on
+    // our VPN shares one. Then the button opens the list of releases instead.
+    setButton("android", "Android (see all releases)", releasesPage);
+    $("android-tip").hidden = !android;
+  }
 }
 
 // invitationIn finds the code in what someone pasted: only the code, or the whole link.
@@ -168,4 +204,4 @@ $("sign-up").addEventListener("submit", async (event) => {
 
 addEventListener("hashchange", () => show());
 show();
-showDownload();
+showDownloads();
